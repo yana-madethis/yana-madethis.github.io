@@ -581,6 +581,26 @@ body.project-open #works .card>*,body.page-hidden *{animation-play-state:paused!
  }
 }
 </style>
+<style>
+#ymt-consent{position:fixed;z-index:2147483647;bottom:16px;left:16px;right:16px;max-width:440px;background:#e5d9c3;color:#35271f;padding:18px;border:1px solid #806c57;border-radius:10px;box-shadow:0 6px 30px #0005;font:14px/1.45 system-ui,sans-serif;pointer-events:auto}#ymt-consent[hidden],#ymt-privacy[hidden]{display:none!important}#ymt-consent p{margin:8px 0}#ymt-consent button,#ymt-privacy{font:inherit;cursor:pointer}#ymt-consent .choices{display:flex;gap:8px;margin-top:12px}#ymt-consent .choices button{flex:1;padding:10px;border:1px solid #35271f;background:#35271f;color:#fff;border-radius:4px}#ymt-privacy{position:fixed;bottom:8px;right:12px;z-index:2147483646;background:#35271f;color:#fff;border:1px solid #e5d9c3;border-radius:4px;padding:4px 8px;font-size:11px;pointer-events:auto}#ymt-consent a{color:inherit;text-decoration:underline}
+</style>
+<script>
+(function(){
+ const live=location.hostname==='yana-madethis.github.io', key='ymt_analytics_v1';
+ let allowed=false, loaded=false;
+ function event(name,params={}){if(!allowed||!live)return;window.gtag?.('event',name,params);window.clarity?.('event',name);}
+ window.ymtEvent=event;
+ function load(){if(loaded||!live)return;loaded=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-TXLN9W38K3',{allow_google_signals:false,allow_ad_personalization_signals:false});const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TXLN9W38K3';document.head.append(g);
+ window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});const c=document.createElement('script');c.async=true;c.src='https://www.clarity.ms/tag/zyk2murn6n';document.head.append(c);}
+ function read(){try{return localStorage.getItem(key)}catch{return null}}
+ function init(){const panel=document.getElementById('ymt-consent'), settings=document.getElementById('ymt-privacy');let saved=read();allowed=saved==='yes';if(allowed)load();panel.hidden=saved==='yes'||saved==='no';settings.hidden=!panel.hidden;
+ function choose(yes){const was=allowed;allowed=yes;try{localStorage.setItem(key,yes?'yes':'no')}catch{}panel.hidden=true;settings.hidden=false;if(yes)load();else if(was&&loaded){window.gtag?.('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});window.clarity?.('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});for(const cookie of document.cookie.split(';')){const n=cookie.split('=')[0].trim();if(/^(_ga|_clck|_clsk)/.test(n))for(const domain of ['', ';domain='+location.hostname])document.cookie=n+'=;Max-Age=0;path=/'+domain;}location.reload();}}
+ document.getElementById('ymt-accept').onclick=()=>choose(true);document.getElementById('ymt-reject').onclick=()=>choose(false);settings.onclick=()=>{panel.hidden=false;settings.hidden=true;};
+ document.addEventListener('click',e=>{const a=e.target.closest('.contact-social a');if(!a)return;const h=a.getAttribute('href');event(h.startsWith('mailto:')?'email_click':h.includes('instagram.com')?'instagram_click':'telegram_click');});
+ }
+ document.addEventListener('DOMContentLoaded',init);
+})();
+</script>
 </head>
 <body>
 <div id="opening" aria-hidden="true"><canvas></canvas><div id="opening-name">Yana Made This</div></div>
@@ -632,7 +652,7 @@ body.project-open #works .card>*,body.page-hidden *{animation-play-state:paused!
   <div class="contact-visual"><canvas id="contact-dust" aria-hidden="true"></canvas><h2>Let's create<br><em>something</em><br>meaningful</h2><i></i><i></i><i></i><i></i></div>
   <p class="contact-sub">Every story deserves to be seen</p>
   <div class="contact-social"><a href="https://www.instagram.com/yana.madethis/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://t.me/YanaMadeThis" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="mailto:yana.madethis@gmail.com">Email ↗</a></div>
-  <form class="contact-form" id="contact-form" action="https://formspree.io/f/mljnodbv" method="POST"><label>Your name<input name="name" autocomplete="name" placeholder="Name" required></label><label>Reply to<input id="contact-reply" name="reply_to" type="text" placeholder="Email, Telegram or Instagram" required><span class="contact-hint">Email, Telegram, Instagram or phone</span></label><label class="message">Your project<textarea name="message" placeholder="Tell me about your project..." required></textarea></label><button class="contact-send" type="submit">Let's work together ↗</button><p class="contact-status" id="contact-status" role="status">Your details will be used to respond to your inquiry and processed via Formspree</p></form>
+  <form class="contact-form" id="contact-form" data-clarity-mask="true" action="https://formspree.io/f/mljnodbv" method="POST"><label>Your name<input name="name" autocomplete="name" placeholder="Name" required></label><label>Reply to<input id="contact-reply" name="reply_to" type="text" placeholder="Email, Telegram or Instagram" required><span class="contact-hint">Email, Telegram, Instagram or phone</span></label><label class="message">Your project<textarea name="message" placeholder="Tell me about your project..." required></textarea></label><button class="contact-send" type="submit">Let's work together ↗</button><p class="contact-status" id="contact-status" role="status">Your details will be used to respond to your inquiry and processed via Formspree</p></form>
   <div class="contact-bottom"><span>YANA MADE THIS · CREATIVE VIDEO EDITOR</span><span>© 2026</span></div>
  </div>
 </footer>
@@ -1172,7 +1192,7 @@ const sceneBody=document.body;
 function applyScene(n){sceneBody.classList.toggle('show-works',n===1);sceneBody.classList.toggle('show-contacts',n===2);sceneBody.classList.toggle('show-about',n===3);$('#works').inert=n!==1;$('#contacts').inert=n!==2;$('#about').inert=n!==3;$('#top').inert=n!==0;if(n===1)loadGallery();else syncGallery();document.querySelectorAll('nav a').forEach(a=>{if(a.hash===({0:'#top',1:'#works',2:'#contacts',3:'#about'}[n]))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
 function showScene(n){
  if(sceneBusy)return;
- const from=scene;scene=n;
+ const from=scene;scene=n;if(from!==n&&n!==0)window.ymtEvent?.(({1:'portfolio_view',2:'contact_view',3:'about_view'})[n]);
  if(reduce||from===n||(from!==2&&n!==2)){sceneBody.classList.remove('contact-bridge','bridge-about');if(n===3&&from!==3)$('#about').scrollTop=0;applyScene(n);gate=performance.now()+1200;return;}
  sceneBusy=true;gate=performance.now()+2200;
  if(n===2){
@@ -1305,7 +1325,8 @@ function mountPlayer(screen,w){
   }catch{fail()}
  }
  poster.onclick=start;
- v.addEventListener('playing',()=>{
+ let analyticsPlayed=false;v.addEventListener('playing',()=>{
+  if(!analyticsPlayed){analyticsPlayed=true;window.ymtEvent?.('video_play',{project_name:w.t});}
   if(disposed)return;
   const focus=poster===document.activeElement;
   busy(false);starting=false;retry=false;error.hidden=true;
@@ -1314,7 +1335,7 @@ function mountPlayer(screen,w){
  });
  v.addEventListener('waiting',()=>{if(!v.paused&&!v.ended)busy(true)});
  v.addEventListener('pause',()=>{if(!disposed&&v.paused){starting=false;busy(false)}});
- v.addEventListener('ended',()=>{if(!disposed)restore()});
+ v.addEventListener('ended',()=>{if(!disposed){window.ymtEvent?.('video_complete',{project_name:w.t});analyticsPlayed=false;restore()}});
  v.addEventListener('error',()=>fail());
  disposePlayer=()=>{
   disposed=true;attempt++;clearTimeout(timer);poster.onclick=null;
@@ -1325,7 +1346,7 @@ function mountPlayer(screen,w){
 function rectClip(el){const r=el.getBoundingClientRect();return `inset(${r.top}px ${innerWidth-r.right}px ${innerHeight-r.bottom}px ${r.left}px)`}
 function openP(i){
  if(closingProject||sceneBusy)return;
- openedIndex=i;const w=list[i];
+ openedIndex=i;const w=list[i];window.ymtEvent?.('project_open',{project_name:w.t});
  $('#phone-count').textContent=String(i+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
  unmountPlayer();document.body.classList.add('project-open');syncGallery();
  clearTimeout(idle);
@@ -1570,7 +1591,7 @@ raf=requestAnimationFrame(frame);
   if(empty.length){status.textContent=notice;delete status.dataset.state;empty[0].focus();return false}
   return true;
  }
- form.addEventListener('submit',async e=>{e.preventDefault();if(send.disabled||!validContact())return;send.disabled=true;send.textContent='Sending…';status.textContent='Sending your message…';status.dataset.state='pending';const data=new FormData(form);const contact=reply.value.trim();if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact))data.set('email',contact);try{const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Submission failed');form.reset();status.dataset.state='success';status.textContent='Thank you! Your message has been sent successfully.';send.textContent='Message sent ✓';setTimeout(()=>{send.textContent="Let's work together ↗";send.disabled=false},2500)}catch(error){status.dataset.state='error';status.textContent='Could not send your message. Please try again or contact me directly.';send.textContent='Try again ↗';send.disabled=false}});
+ form.addEventListener('submit',async e=>{e.preventDefault();if(send.disabled||!validContact())return;send.disabled=true;send.textContent='Sending…';status.textContent='Sending your message…';status.dataset.state='pending';const data=new FormData(form);const contact=reply.value.trim();if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact))data.set('email',contact);try{const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Submission failed');form.reset();window.ymtEvent?.('generate_lead');status.dataset.state='success';status.textContent='Thank you! Your message has been sent successfully.';send.textContent='Message sent ✓';setTimeout(()=>{send.textContent="Let's work together ↗";send.disabled=false},2500)}catch(error){status.dataset.state='error';status.textContent='Could not send your message. Please try again or contact me directly.';send.textContent='Try again ↗';send.disabled=false}});
  form.noValidate=true;
 
 })();
@@ -1636,5 +1657,6 @@ raf=requestAnimationFrame(frame);
  paint();
 })();
 </script>
+<aside id="ymt-consent" aria-label="Analytics preferences" hidden><strong>Analytics preferences</strong><p>With your permission, Google Analytics and Microsoft Clarity help me understand visits, video engagement and site usability, including session recordings. Contact form content is masked. Analytics is optional and you can change your choice anytime.</p><p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy</a> · <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft privacy</a></p><div class="choices"><button type="button" id="ymt-accept">Accept analytics</button><button type="button" id="ymt-reject">Reject analytics</button></div></aside><button id="ymt-privacy" type="button" hidden>Privacy settings</button>
 </body>
 </html>
